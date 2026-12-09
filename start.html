@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>vimb</title>
+<style>
+  :root {
+    --bg: #161616;
+    --surface: #1e1e1e;
+    --surface-2: #282828;
+    --border: #3c3836;
+    --text: #d4be98;
+    --muted: #928374;
+    --accent: #7daea3;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(125, 174, 163, 0.10), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Adwaita Sans", "Inter", system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 34px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  .brand .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(125, 174, 163, 0.7);
+  }
+
+  #clock {
+    font-variant-numeric: tabular-nums;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    padding: 0 24px 12vh;
+    text-align: center;
+  }
+
+  .greeting {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  .greeting span { color: var(--accent); }
+
+  .sub {
+    margin: -22px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  form.search {
+    width: min(620px, 100%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 14px 18px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  form.search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(125, 174, 163, 0.12), 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  form.search svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    stroke: var(--muted);
+  }
+
+  form.search input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: 0;
+    outline: 0;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+  }
+
+  form.search input::placeholder { color: #6f665c; }
+
+  .hint {
+    margin: -20px 0 0;
+    font-size: 12.5px;
+    color: #6f665c;
+  }
+
+  .hint kbd {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 11px;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+
+  .links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: min(620px, 100%);
+  }
+
+  .links a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 17px 8px 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12.5px;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .links a:hover {
+    background: var(--surface-2);
+    border-color: #504945;
+    color: var(--text);
+  }
+
+  .links .glyph {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  footer {
+    padding: 18px 34px 24px;
+    color: #6f665c;
+    font-size: 11.5px;
+    text-align: center;
+  }
+
+  @media (max-width: 620px) {
+    .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .greeting { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span>vimb</div>
+    <div id="clock">--:--</div>
+  </header>
+
+  <main>
+    <h1 class="greeting">Good <span id="part">evening</span>.</h1>
+    <p class="sub">Where to? Gus</p>
+
+    <form class="search" action="https://duckduckgo.com/" method="get">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input type="search" name="q" placeholder="Search the web"
+             autocomplete="off" spellcheck="false" aria-label="Search the web">
+    </form>
+
+    <p class="hint">press <kbd>i</kbd> to type, <kbd>Enter</kbd> to search</p>
+
+    <nav class="links">
+      <a href="https://github.com"><span class="glyph">G</span>GitHub</a>
+      <a href="https://youtube.com"><span class="glyph">▶</span>YouTube</a>
+      <a href="https://reddit.com"><span class="glyph">R</span>Reddit</a>
+      <a href="https://wiki.archlinux.org"><span class="glyph">A</span>Arch Wiki</a>
+    </nav>
+  </main>
+
+  <footer>:open dd&nbsp;&nbsp;·&nbsp;&nbsp;f&nbsp;&nbsp;·&nbsp;&nbsp;t&nbsp;&nbsp;·&nbsp;&nbsp;gF</footer>
+
+  <script>
+    (function () {
+      var clock = document.getElementById("clock");
+      var part = document.getElementById("part");
+
+      function paint() {
+        var now = new Date();
+        var h = now.getHours();
+        var m = String(now.getMinutes()).padStart(2, "0");
+        clock.textContent = h + ":" + m;
+        part.textContent = h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
+      }
+
+      paint();
+      setInterval(paint, 15000);
+    })();
+
+    /* If the query looks like a real site (dog.com, https://dog.com/...),
+       go straight there. Otherwise let the form search DuckDuckGo. */
+    (function () {
+      var form = document.querySelector('form.search');
+      var input = form && form.querySelector('input[name="q"]');
+      if (!form || !input) return;
+
+      var TLDS = /^(com|org|net|edu|gov|mil|int|io|dev|app|ai|co|me|tv|xyz|info|biz|us|uk|de|fr|nl|se|no|dk|fi|es|it|ca|au|jp|in|br|ru|ch|at|be|pl|cz|eu|tech|store|online|site|blog|cloud|live|news|wiki|one|page|run|art|shop)$/i;
+
+      function asUrl(value) {
+        if (/^https?:\/\//i.test(value)) return value;
+        if (/\s/.test(value) || value.indexOf('@') >= 0) return null;
+        var host = value.split(/[\/?#]/)[0].replace(/:\d+$/, '');
+        var parts = host.split('.');
+        if (parts.length < 2 || !TLDS.test(parts[parts.length - 1])) return null;
+        return 'https://' + value;
+      }
+
+      form.addEventListener('submit', function (event) {
+        var url = asUrl(input.value.trim());
+        if (url) {
+          event.preventDefault();
+          window.location.href = url;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

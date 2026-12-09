@@ -1,0 +1,103 @@
+# ─────────────────────────────────────────────────────────────
+#  vimb · Zen-like configuration
+#  Loaded from ~/.config/vimb/config on startup.
+#  UI/page colors are generated from the active Omarchy theme.
+# ─────────────────────────────────────────────────────────────
+
+# Rebuild chrome + page colors from the current Omarchy theme.
+# Runs at every start and every new tab; stylesheet=on below reloads it.
+shellex /home/gus/.config/vimb/theme.py
+
+# ── Window & UI ──────────────────────────────────────────────
+set status-bar-show-settings=off
+set input-autohide=on
+set smooth-scrolling=on
+set scroll-step=60
+set scroll-multiplier=3
+set default-zoom=100
+set incsearch=on
+
+# ── Content ──────────────────────────────────────────────────
+set scripts=on
+set images=on
+set stylesheet=off
+set stylesheet=on
+set user-scripts=on
+set webgl=on
+set webaudio=on
+set media=on
+set media-playback-requires-user-gesture=off
+set site-specific-quirks=on
+set webinspector=on
+set prevent-newwindow=off
+
+# ── Privacy & security ───────────────────────────────────────
+set cookie-accept=origin
+set strict-ssl=on
+set geolocation=never
+set notification=ask
+set intelligent-tracking-prevention=on
+set javascript-can-access-clipboard=off
+set javascript-can-open-windows-automatically=off
+
+# ── Typography ───────────────────────────────────────────────
+set font-size=16
+set default-font=Adwaita Sans
+set sans-serif-font=Adwaita Sans
+set serif-font=Noto Serif
+set monospace-font=JetBrainsMono Nerd Font
+set monospace-font-size=13
+
+# ── Hints: numeric labels ────────────────────────────────────
+# Shortest numbers are used (1-9, then 10, 11...). Type the number;
+# vimb waits 600ms for another digit, then opens the link. A full
+# unique label opens immediately.
+set hint-keys=0123456789
+set hint-keys-same-length=off
+set hint-timeout=600
+set hint-follow-last=on
+
+# ── Files & commands ─────────────────────────────────────────
+set home-page=file:///home/gus/.config/vimb/start.html
+set download-path=/home/gus/Downloads
+set editor-command=foot -e nvim %s
+set closed-max-items=25
+set history-max-items=1000
+set hardware-acceleration-policy=ondemand
+
+# ── Modern-browser keybinds (on top of vim keys) ─────────────
+nmap <C-t> t
+nmap <C-w> :tabc<CR>
+nmap <C-l> o
+nmap <C-r> r
+nmap zt :shellex /home/gus/.config/vimb/zen.py<CR>
+
+# Numbered tabs (fallback for the patched Alt+1..9 handling):
+# g1 = tab 1, g2 = tab 2, ... g9 = tab 9.
+nmap g1 :tabfirst<CR>
+nmap g2 :tabfirst<CR>gt
+nmap g3 :tabfirst<CR>gtgt
+nmap g4 :tabfirst<CR>gtgtgt
+nmap g5 :tabfirst<CR>gtgtgtgt
+nmap g6 :tabfirst<CR>gtgtgtgtgt
+nmap g7 :tabfirst<CR>gtgtgtgtgtgt
+nmap g8 :tabfirst<CR>gtgtgtgtgtgtgt
+nmap g9 :tabfirst<CR>gtgtgtgtgtgtgtgt
+
+# ── Search shortcuts (":open dd <query>") ────────────────────
+shortcut-add dd=https://duckduckgo.com/?q=$0
+shortcut-add gs=https://www.google.com/search?q=$0
+shortcut-add yt=https://www.youtube.com/results?search_query=$0
+shortcut-add gh=https://github.com/search?q=$0
+shortcut-add npm=https://www.npmjs.com/search?q=$0
+shortcut-add aw=https://wiki.archlinux.org/index.php?search=$0
+shortcut-default dd
+
+# ── External URI handlers ────────────────────────────────────
+handler-add mailto=xdg-open %s
+handler-add magnet=xdg-open %s
+
+# ── Chrome / page colors ─────────────────────────────────────
+# Colors are generated from your active Omarchy theme by theme.py
+# (invoked at the top of this file). Switch themes, then open a new
+# tab (Ctrl+T, Enter) or restart vimb to pick up the new palette.
